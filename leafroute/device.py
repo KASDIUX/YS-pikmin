@@ -85,8 +85,18 @@ class Device:
         self.active = False
         self.health = None
         self.dvt = None
+        self.wifi_worker = None
 
     async def connect(self, target):
+        from .wifi_worker_client import WifiWorker, uses_modern_wifi
+        if uses_modern_wifi(target) and target.get('host'):
+            async with AsyncExitStack() as setup:
+                worker = await setup.enter_async_context(WifiWorker())
+                version = await worker.call('connect', host=target['host'], id=target['id'])
+                self.stack = setup.pop_all()
+            self.wifi_worker = worker
+            self.info = {**target, 'ios': version}
+            return self.info
         if package_version() != SUPPORTED_VERSION:
             raise ValueError(f'請先安裝 pymobiledevice3 {SUPPORTED_VERSION}。')
         from pymobiledevice3.lockdown import create_using_usbmux
@@ -154,7 +164,9 @@ class Device:
     async def set(self, position):
         # Mark as possibly active before I/O; a lost acknowledgement is not a reset.
         self.active = True
-        if self.location:
+        if self.wifi_worker:
+            await self.wifi_worker.call('set', position=position)
+        elif self.location:
             await self.location.set(*position)
         elif self.legacy:
             await self._legacy_send(0, position)
@@ -163,7 +175,9 @@ class Device:
 
     async def check_connection(self):
         """Read through the existing channel; never send or clear a GPS coordinate."""
-        if self.dvt:
+        if self.wifi_worker:
+            await self.wifi_worker.call('check')
+        elif self.dvt:
             if self.health is None:
                 from pymobiledevice3.services.dvt.instruments.device_info import DeviceInfo
                 self.health = await self.stack.enter_async_context(DeviceInfo(self.dvt))
@@ -174,7 +188,9 @@ class Device:
             raise ConnectionError('定位服務已中斷。')
 
     async def clear(self):
-        if self.location:
+        if self.wifi_worker:
+            await self.wifi_worker.call('clear')
+        elif self.location:
             await self.location.clear()
         elif self.legacy:
             await self._legacy_send(1)
@@ -188,7 +204,7 @@ class Device:
                 await self.stack.aclose()
         finally:
             self.stack = self.location = self.legacy = self.info = None
-            self.health = self.dvt = None
+            self.health = self.dvt = self.wifi_worker = None
 
 
 def friendly_error(error):

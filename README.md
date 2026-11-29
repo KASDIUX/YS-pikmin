@@ -6,15 +6,17 @@ Windows 上的 iPhone GPS 路線工作台，以獨立桌面視窗操作地圖、
 
 > **v0.7.15** 支援最多三台 iPhone 同步控制；套用座標時優先顯示目前位置，並分別提示手機傳送成功、預覽套用或失敗。
 
-**主程式 v0.7.18** ｜ **獨立開發者模式工具 v1.0.0**
+**主程式 v0.7.19** ｜ **獨立開發者模式工具 v1.0.0**
 
 [系統需求](#系統需求) · [首次使用](#首次使用) · [功能說明](#功能說明) · [更新與資料保留](#更新與資料保留) · [常見問題](#常見問題) · [版本更新紀錄](CHANGELOG.md)
+
+> **v0.7.19**：iOS 27 以上的 Wi-Fi 連線使用新版通道，已在 iOS 27.2.1 做唯讀連線測試。
 
 ## 下載
 
 | 項目 | 下載 | 用途 |
 | --- | --- | --- |
-| 主程式 v0.7.18 | [Windows x64 ZIP](https://github.com/KASDIUX/YS-pikmin/releases/download/v0.7.18/YS-pikmin-v0.7.18-Windows-x64.zip) · [版本說明與校驗檔](https://github.com/KASDIUX/YS-pikmin/releases/tag/v0.7.18) | 地圖、路線、搖桿與 iPhone 連線 |
+| 主程式 v0.7.19 | [Windows x64 ZIP](https://github.com/KASDIUX/YS-pikmin/releases/download/v0.7.19/YS-pikmin-v0.7.19-Windows-x64.zip) · [版本說明與校驗檔](https://github.com/KASDIUX/YS-pikmin/releases/tag/v0.7.19) | 地圖、路線、搖桿與 iPhone 連線 |
 | 開發者模式工具 v1.0.0 | [Windows x64 ZIP](https://github.com/KASDIUX/YS-pikmin/releases/download/devmode-v1.0.0/YS-pikmin-DeveloperMode-v1.0.0-Windows-x64.zip) · [工具說明](DEVELOPER_MODE.md) | 顯示手機開發者模式選項、檢查是否已開啟 |
 
 > 一般使用者請下載 **Windows-x64.zip**。「Source code」是原始碼，沒有可直接雙擊的打包主程式。建議使用上表最新版；歷次更新內容見 [版本更新紀錄](CHANGELOG.md)，原始碼歷史與標籤仍保留。

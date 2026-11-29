@@ -3,6 +3,7 @@ import asyncio
 import copy
 
 from .device import Device, friendly_error, same_id
+from .wifi_worker_client import uses_modern_wifi
 
 
 def validate_targets(targets):
@@ -56,7 +57,7 @@ class DeviceGroup:
             for i, target in enumerate(targets):
                 device = self.factory()
                 self.sessions.append(device)
-                await asyncio.wait_for(device.connect(target), 65 if target['transport'] == 'WiFiIP' else 18)
+                await asyncio.wait_for(device.connect(target), 65 if target['transport'] == 'WiFiIP' or uses_modern_wifi(target) else 18)
                 device.active = self.states[i]['simulation_active']
                 self.states[i].update(device.info or {})
                 self.states[i]['connected'] = True

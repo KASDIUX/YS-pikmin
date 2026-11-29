@@ -187,7 +187,10 @@ class Engine:
                 self.devices = [target if same_id(d['id'], target['id']) else d for d in self.devices]
             def report(message):
                 self.connection_message = message
+            from .wifi_worker_client import uses_modern_wifi
             for target in choices:
+                if uses_modern_wifi(target) and target.get('host'):
+                    continue
                 if target['transport'] != 'WiFiIP' and (not target.get('ios') or int(target['ios'].split('.')[0]) >= 17):
                     await asyncio.wait_for(ensure_tunnel(target['id'], report), 90)
             report(f'正在建立 {len(choices)} 台定位服務連線，若出現管理員提示請允許…')

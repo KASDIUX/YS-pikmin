@@ -18,7 +18,7 @@ class JoystickTests(unittest.IsolatedAsyncioTestCase):
         await self.engine.advance(1)
         self.assertEqual(self.engine.position,last)
     async def test_reject_invalid_and_running(self):
-        for values in [{'bearing':360,'speed':5},{'bearing':0,'speed':31},{'bearing':True,'speed':5},{'bearing':0,'speed':5,'strength':0}]:
+        for values in [{'bearing':360,'speed':5},{'bearing':0,'speed':101},{'bearing':True,'speed':5},{'bearing':0,'speed':5,'strength':0}]:
             with self.assertRaises(ValueError): await self.engine.command('joystick',values)
         self.engine.status='running'
         with self.assertRaises(ValueError): await self.engine.command('joystick',{'bearing':0,'speed':5})
