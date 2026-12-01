@@ -6,17 +6,17 @@ Windows 上的 iPhone GPS 路線工作台，以獨立桌面視窗操作地圖、
 
 > **v0.7.15** 支援最多三台 iPhone 同步控制；套用座標時優先顯示目前位置，並分別提示手機傳送成功、預覽套用或失敗。
 
-**主程式 v0.7.19** ｜ **獨立開發者模式工具 v1.0.0**
+**主程式 v0.7.20** ｜ **獨立開發者模式工具 v1.0.0**
 
 [系統需求](#系統需求) · [首次使用](#首次使用) · [功能說明](#功能說明) · [更新與資料保留](#更新與資料保留) · [常見問題](#常見問題) · [版本更新紀錄](CHANGELOG.md)
 
-> **v0.7.19**：iOS 27 以上的 Wi-Fi 連線使用新版通道，已在 iOS 27.2.1 做唯讀連線測試。
+> **v0.7.20**：連線選單改為「首次設定／有線使用（USB）」與「無線使用（Wi-Fi）」，並標明最多三台手機同步。iOS 27 新版通道沿用 v0.7.19 的唯讀連線驗證。
 
 ## 下載
 
 | 項目 | 下載 | 用途 |
 | --- | --- | --- |
-| 主程式 v0.7.19 | [Windows x64 ZIP](https://github.com/KASDIUX/YS-pikmin/releases/download/v0.7.19/YS-pikmin-v0.7.19-Windows-x64.zip) · [版本說明與校驗檔](https://github.com/KASDIUX/YS-pikmin/releases/tag/v0.7.19) | 地圖、路線、搖桿與 iPhone 連線 |
+| 主程式 v0.7.20 | [Windows x64 ZIP](https://github.com/KASDIUX/YS-pikmin/releases/download/v0.7.20/YS-pikmin-v0.7.20-Windows-x64.zip) · [版本說明與校驗檔](https://github.com/KASDIUX/YS-pikmin/releases/tag/v0.7.20) | 地圖、路線、搖桿與 iPhone 連線 |
 | 開發者模式工具 v1.0.0 | [Windows x64 ZIP](https://github.com/KASDIUX/YS-pikmin/releases/download/devmode-v1.0.0/YS-pikmin-DeveloperMode-v1.0.0-Windows-x64.zip) · [工具說明](DEVELOPER_MODE.md) | 顯示手機開發者模式選項、檢查是否已開啟 |
 
 > 一般使用者請下載 **Windows-x64.zip**。「Source code」是原始碼，沒有可直接雙擊的打包主程式。建議使用上表最新版；歷次更新內容見 [版本更新紀錄](CHANGELOG.md)，原始碼歷史與標籤仍保留。
@@ -79,7 +79,7 @@ Pikmin launch.exe
 
 ### 改用 Wi-Fi，單台與多台怎麼選
 
-讓手機與電腦連到同一個可互通的區網，手機保持解鎖，將「連線」切換為 **Wi-Fi（已配對）**。
+讓手機與電腦連到同一個可互通的區網，手機保持解鎖，將「連線」切換為 **無線使用（Wi-Fi）**。
 
 | 你要使用的方式 | 選擇手機 | IP 方式 | 接下來怎麼做 |
 | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ v0.7.19 已在 iOS 27.2.1 驗證手動 IP 連線、定期健康檢查和斷開�
 
 ### Wi-Fi 選手機與自動 IP
 
-切換「Wi-Fi（已配對）」後，可在「選擇手機」挑已記住的手機，或選「搜尋手機」在掃描結果中勾選 1～3 台。新手機可選「新增／切換另一台手機」，不會繼續套用上一台的 IP。
+切換「無線使用（Wi-Fi）」後，可在「選擇手機」挑已記住的手機，或選「搜尋手機」在掃描結果中勾選 1～3 台。新手機可選「新增／切換另一台手機」，不會繼續套用上一台的 IP。
 
 - **自動：**先搜尋 Apple 已配對的無線裝置；未搜尋到所選手機時，才驗證該手機記錄的 IP 與身分。不會改連另一台手機。
 - **手動：**切換手機會帶入各自記住的 IP，可依目前網路修改；選新增手機會清空舊 IP。
