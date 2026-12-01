@@ -173,7 +173,7 @@ function render(s){
   const wifiProfiles=s.wifi_devices||[],wifiSignature=JSON.stringify(wifiProfiles);
   if($('wifi-device').dataset.signature!==wifiSignature){
     const previous=$('wifi-device').value;
-    $('wifi-device').replaceChildren(new Option('搜尋手機（掃描後選擇）',''),new Option('新增／切換另一台手機','__new__'));
+    $('wifi-device').replaceChildren(new Option('搜尋手機（多台同步，最多 3 台）',''),new Option('新增／切換另一台手機','__new__'));
     for(const d of wifiProfiles)$('wifi-device').add(new Option((d.alias||d.name)+' · '+d.id.slice(-6)+(d.host?' · '+d.host:''),d.id));
     if(previous==='__new__'||wifiProfiles.some(d=>d.id===previous))$('wifi-device').value=previous;
     $('wifi-device').dataset.signature=wifiSignature;
